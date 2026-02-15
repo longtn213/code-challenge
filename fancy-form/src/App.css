@@ -1,0 +1,305 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Inter", sans-serif;
+}
+
+body {
+    background: radial-gradient(
+            circle at 20% 20%,
+            #1e3a8a 0%,
+            #0f172a 40%,
+            #020617 100%
+    );
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ================= CARD ================= */
+
+.card {
+    backdrop-filter: blur(18px);
+    background: rgba(17, 24, 39, 0.85);
+    border-radius: 28px;
+    width: 100%;
+    max-width: 520px;
+    padding: 36px;
+    box-shadow:
+            0 30px 60px rgba(0, 0, 0, 0.7),
+            inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    transition: 0.3s;
+    overflow: visible;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+/* ================= TITLE ================= */
+
+.card h2 {
+    text-align: center;
+    margin-bottom: 28px;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.5px;
+}
+
+/* ================= INPUT ================= */
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 18px;
+    border: 1px solid #334155;
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    color: white;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+input:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+}
+
+/* ================= SWAP ROW ================= */
+
+.swap-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 8px;
+}
+
+/* ================= SWAP BUTTON ================= */
+
+.swap-button {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border: none;
+    border-radius: 18px;
+    padding: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+}
+
+.swap-button:hover {
+    transform: rotate(180deg) scale(1.1);
+}
+
+.swap-icon {
+    width: 22px;
+    height: 22px;
+    filter: invert(1);
+}
+
+/* ================= RESULT ================= */
+
+.result {
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 18px;
+    font-size: 15px;
+    font-weight: 500;
+    background: linear-gradient(
+            145deg,
+            rgba(30, 41, 59, 0.7),
+            rgba(15, 23, 42, 0.7)
+    );
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ================= SUBMIT ================= */
+
+.submit-btn {
+    width: 100%;
+    margin-top: 24px;
+    padding: 16px;
+    border-radius: 20px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    font-size: 15px;
+    transition: 0.25s;
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(16, 185, 129, 0.5);
+}
+
+.submit-btn:disabled {
+    background: #374151;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* ================= ERROR ================= */
+
+.error {
+    color: #f87171;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+/* ================= TOKEN SELECT ================= */
+
+.token-select {
+    position: relative;
+    width: 100%;
+}
+
+.selected {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    border: 1px solid #334155;
+    cursor: pointer;
+    transition: 0.2s;
+    min-height: 60px;
+}
+.selected-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.selected:hover {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.token-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.arrow {
+    font-size: 14px;
+    opacity: 0.6;
+    margin-left: 8px;
+}
+
+/* ================= DROPDOWN ================= */
+
+.dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    width: 100%;
+    min-width: 260px;
+    max-height: 360px;
+
+    background: rgba(15, 23, 42, 0.98);
+    backdrop-filter: blur(20px);
+
+    border-radius: 20px;
+    overflow-y: auto;
+
+    box-shadow:
+            0 40px 80px rgba(0, 0, 0, 0.8),
+            0 0 0 1px rgba(255, 255, 255, 0.06);
+
+    padding: 10px;
+    z-index: 9999;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.dropdown-item span {
+    flex: 1;
+}
+
+.dropdown-item:hover {
+    background: linear-gradient(
+            135deg,
+            rgba(99, 102, 241, 0.15),
+            rgba(139, 92, 246, 0.15)
+    );
+    transform: translateX(4px);
+}
+
+.dropdown-item img {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+}
+
+/* ================= SCROLL ================= */
+.dropdown::-webkit-scrollbar {
+    width: 6px;
+}
+
+.dropdown::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #6366f1, #8b5cf6);
+    border-radius: 6px;
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes dropdownFade {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.success {
+    margin-top: 18px;
+    padding: 14px 18px;
+    border-radius: 16px;
+
+    background: linear-gradient(
+            135deg,
+            rgba(16, 185, 129, 0.15),
+            rgba(5, 150, 105, 0.15)
+    );
+
+    border: 1px solid rgba(16, 185, 129, 0.4);
+
+    color: #34d399;
+    font-weight: 600;
+    font-size: 14px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    animation: successFade 0.3s ease-out;
+}
+
